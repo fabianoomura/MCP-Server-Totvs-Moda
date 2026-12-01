@@ -128,3 +128,9 @@ Os valores **por item** só vêm com `expand=items`, e usam nomes próprios:
 Filtros de período exigem `start < end`. Para "vence hoje", passe a **mesma
 data** em início e fim — desde a v3.11 a tool expande automaticamente para o dia
 inteiro (`00:00:00`/`23:59:59`). Antes disso, use o horário explícito.
+
+## Kardex (`totvs_get_kardex_movement`)
+
+- `balanceType` é obrigatório na API (`400 Empty field BalanceType`); a tool manda `1` (FÍSICO) por padrão.
+- Intervalo máximo de 180 dias entre `startDate` e `endDate`.
+- É a única leitura que mostra saída **sem nota** (ex.: op 1528 RETIRADA AJUSTE). Para explicar furo de estoque, olhar o kardex primeiro.

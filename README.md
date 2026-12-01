@@ -101,7 +101,7 @@ Este projeto tenta reduzir essa distância.
 * Harness de endpoints: `251/251` caminhos mapeados na matriz derivada
 * Núcleo não-Analytics: `190/190`
 * Analytics/painéis: `61/61` via gateway opcional, desabilitado por padrão
-* Suite local: `282` testes automatizados
+* Suite local: `284` testes automatizados
 
 | Módulo                    | Principais operações                                                                                  |
 | ------------------------- | ----------------------------------------------------------------------------------------------------- |
