@@ -534,7 +534,9 @@ PRODUCTION_ORDER_TOOLS: list[types.Tool] = [
                 },
                 "programming": {
                     "type": "object",
-                    "description": "Programação: programmingCode (existente) OU locations[] (locais), não os dois",
+                    "description": ("Programação: programmingCode (existente) OU locations[] (locais), não os dois. "
+                                    "Local fora da engenharia da referência derruba a OP inteira "
+                                    "(ORA-02291 PCP_OPG_CDF_PROP); na dúvida, inclua sem programming"),
                     "properties": {
                         "branchCode": {"type": "integer", "description": "Empresa da programação (default: a da OP)"},
                         "programmingCode": {"type": "integer"},

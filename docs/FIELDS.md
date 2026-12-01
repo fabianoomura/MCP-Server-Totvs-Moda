@@ -120,6 +120,9 @@ Os valores **por item** só vêm com `expand=items`, e usam nomes próprios:
 | `materials[].quantityConsumption` | Consumo **unitário**: a API multiplica pela quantidade do item. Use `totalQuantityConsumption` para informar o total (um ou outro) |
 | `services[].quantity` / `totalQuantity` | Mesma regra: unitário ou total |
 | `programming` | `programmingCode` (programação existente) **ou** `locations[]`; `branchCode` assume a empresa da OP |
+| `programming.locations[]` | Locais que não estão na engenharia da referência derrubam a inclusão inteira com `ORA-02291 ... PCP_OPG_CDF_PROP – parent key not found` (visto na mooui em 18/11/2026: OP do 16249 com os locais de outra referência). Sem `programming` a OP entra (ex.: OP 4576) e a programação é feita depois no ERP |
+| `materials` | Opcional: a API aceita OP sem matéria-prima |
+| `observations[]` | O ERP grava em maiúsculas e sem acento |
 
 ---
 

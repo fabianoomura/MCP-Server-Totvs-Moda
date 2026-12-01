@@ -1,5 +1,14 @@
 # Changelog
 
+## [3.13.4] - 2026-12-01
+
+### Docs
+- `totvs_create_production_order`: a descrição de `programming` e o `docs/FIELDS.md`
+  avisam que um local fora da engenharia da referência derruba a inclusão inteira
+  (`ORA-02291 PCP_OPG_CDF_PROP`). Visto ao vivo na OP do 16249; sem `programming` a
+  OP entrou (4576). Também registrado: OP sem matéria-prima é aceita, e a
+  observação é gravada em maiúsculas e sem acento.
+
 ## [3.13.3] - 2026-12-01
 
 ### Fixed
