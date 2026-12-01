@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+- `totvs_get_kardex_movement` falhava sempre com `400 Empty field BalanceType`:
+  a API exige o tipo de saldo. Agora envia `balanceType=1` (FÍSICO) por padrão e
+  aceita `balanceType` no schema. Testado ao vivo (só leitura) — mostra saídas sem
+  nota, como a op 1528 "RETIRADA AJUSTE (ESTOQUE)".
+
 ## [3.12.2] - 2026-10-27
 
 ### Fixed
