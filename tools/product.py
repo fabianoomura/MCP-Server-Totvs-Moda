@@ -341,9 +341,11 @@ class ProductTools:
             raise ValueError("Informe productCodeList, groupCodeList ou referenceCodeList.")
 
     async def get_kardex_movement(self, args: dict[str, Any]) -> Any:
-        """GET /kardex-movement."""
+        """GET /kardex-movement. `BalanceType` é obrigatório na API (sem ele: 400 'Empty field
+        BalanceType'); padrão 1 = FÍSICO, o mesmo stockCode das consultas de saldo."""
         args = inject_branch_defaults(args)
         params = {k: v for k, v in args.items() if v is not None}
+        params.setdefault("balanceType", 1)
         return await self.client.get(f"{BASE}/kardex-movement", params=params or None)
 
     async def search_compositions(self, args: dict[str, Any]) -> Any:
@@ -1346,7 +1348,8 @@ TOOLS: list[types.Tool] = [
     ),
     types.Tool(
         name="totvs_get_kardex_movement",
-        description="Movimentação kardex (entradas/saídas) de produto.",
+        description=("Movimentação kardex (entradas/saídas) de produto — mostra também o que "
+                     "sai SEM nota (ajuste de saída, balanço). Intervalo máximo de 180 dias."),
         inputSchema={
             "type": "object",
             "properties": {
@@ -1358,10 +1361,17 @@ TOOLS: list[types.Tool] = [
                     "type": "integer"
                 },
                 "startDate": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "Data inicial ISO 8601"
                 },
                 "endDate": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "Data final ISO 8601 (máx. 180 dias após a inicial)"
+                },
+                "balanceType": {
+                    "type": "integer",
+                    "description": "Tipo de saldo (padrão 1 = FÍSICO). A API recusa sem ele "
+                                   "('Empty field BalanceType')."
                 }
             },
             "required": [

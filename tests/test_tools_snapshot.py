@@ -256,7 +256,7 @@ def test_schema_hash_unchanged():
         ensure_ascii=False,
     )
     h = hashlib.sha256(snapshot.encode()).hexdigest()
-    assert h == "df91730ea1b7707ed231531dd193a69434f6d4f09ea476a30ac69d2963fc84f6"
+    assert h == "6f1cb1e98d861a45f4ea6f85f5b8d7223e2196baedef8ff61e7239a1c841779d"
 
 
 def test_no_duplicate_tool_names():
